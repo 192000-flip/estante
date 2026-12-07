@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha estante</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d3f">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estante">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efebe4;--sf:#fffdf9;--tx:#201c17;--mu:#6a6258;--ln:#d8d1c6;--ac:#1f4d3f;--acx:#fff;--gold:#e0b04a;--ok:#3fae7c;--red:#d4574b;--bay:#d9d0c2;--wood:#8a6240;--wood2:#a67c55;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--sf:#1e1b17;--tx:#ece6dc;--mu:#a39a8c;--ln:#332e27;--ac:#7fc4a6;--acx:#0f1a15;--bay:#241f19;--wood:#5a3f29;--wood2:#6e4e34}}
+:root[data-theme="dark"]{--bg:#141210;--sf:#1e1b17;--tx:#ece6dc;--mu:#a39a8c;--ln:#332e27;--ac:#7fc4a6;--acx:#0f1a15;--bay:#241f19;--wood:#5a3f29;--wood2:#6e4e34}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Figtree,system-ui,sans-serif}
+header{padding:20px 16px 6px;max-width:1100px;margin:0 auto}
+.hl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font:600 28px/1.1 Literata,Georgia,serif;margin:0}
+.sub{color:var(--mu);margin:6px 0 0;font-size:13px}
+.big{text-align:right;flex:none}
+.big b{display:block;font:600 46px/1 Literata,Georgia,serif;color:var(--ac)}
+.big span{color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;padding:10px 16px;max-width:1100px;margin:0 auto}
+nav button,.chip,select,input{font:inherit;color:var(--tx)}
+nav button{flex:1;padding:10px 6px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;font-size:14px;line-height:1.2}
+nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+main{max-width:1100px;margin:0 auto;padding:4px 16px 90px}
+.bar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+input[type=search]{width:100%;padding:11px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{white-space:nowrap;padding:7px 13px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;cursor:pointer}
+.sels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.intro{margin:4px 0 12px;color:var(--mu)}
+.leg{color:var(--mu);font-size:12px;margin:2px 0 4px}
+.leg .dot{position:static;display:inline-block;margin:0 5px 0 0}
+.leg span{margin-right:12px;white-space:nowrap}
+.cnt{color:var(--mu);margin:4px 0 12px}
+.rs0{margin-top:6px;font:inherit;color:var(--ac);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline}
+.shelves{background:var(--bay);border-radius:10px;padding:16px 10px 6px;box-shadow:inset 0 3px 10px rgba(0,0,0,.18)}
+.row{display:flex;align-items:flex-end;gap:3px;padding:0 4px;position:relative;margin-bottom:34px}
+.row::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-14px;height:14px;background:linear-gradient(var(--wood2),var(--wood));border-radius:0 0 4px 4px;box-shadow:0 4px 6px rgba(0,0,0,.25)}
+.sp{position:relative;flex:none;border:0;padding:22px 0 8px;display:flex;justify-content:center;gap:2px;border-radius:2px 2px 0 0;cursor:pointer;color:#fff;font:inherit;background-image:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 32%,rgba(0,0,0,.22));box-shadow:inset 0 3px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.2)}
+.sp::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:rgba(255,255,255,.35)}
+.sp:hover{filter:brightness(1.15)}
+.sn,.sa{display:block;writing-mode:vertical-rl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%;line-height:1.15}
+.sn{font-family:Literata,Georgia,serif;font-weight:600}
+.sa{font-size:10px;opacity:.8}
+.dot{position:absolute;top:3px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#aaa}
+.dot.l{background:var(--ok)}.dot.n{background:var(--gold)}.dot.c{background:var(--red)}
+.empty{padding:30px 0;text-align:center;color:var(--mu)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.k b{display:block;font:600 26px/1.1 Literata,Georgia,serif}.k span{color:var(--mu);font-size:13px}
+.pn{display:grid;gap:12px}
+@media(min-width:700px){.pn{grid-template-columns:1fr 1fr}}
+.bx{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.bx h2{font:600 17px/1.2 Literata,Georgia,serif;margin:0 0 10px}
+.r{display:grid;grid-template-columns:42% 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.tr{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.r em{font-style:normal;text-align:right;color:var(--mu)}
+.dot.a{background:#4a90d9}.st.a{background:#4a90d9;color:#fff}
+#cur{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px}
+.cr{display:flex;gap:14px;flex:none;width:min(100%,330px);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;box-shadow:0 2px 0 var(--ln)}
+.cr .cap{width:112px;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.crt{display:flex;flex-direction:column;gap:4px;min-width:0;justify-content:center}
+.crt b{font:600 17px/1.25 Literata,Georgia,serif}
+.crt span{color:var(--mu);font-size:13px}
+.crt .crl{color:var(--ac);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.crx{border:1px dashed var(--ln);border-radius:14px;padding:16px;color:var(--mu);text-align:center;width:100%}
+#hv{position:fixed;z-index:30;width:150px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
+#hv[hidden]{display:none}
+.hvc{aspect-ratio:2/3;border-radius:3px 6px 6px 3px;overflow:hidden;background:#5a6b62;color:#fff;display:flex;align-items:center;justify-content:center;font:600 40px Literata,Georgia,serif}
+.hvc img{width:100%;height:100%;object-fit:cover}
+.hvt b{display:block;font:600 13px/1.25 Literata,Georgia,serif;margin-top:6px}
+.hvt span{font-size:12px;color:var(--mu)}
+.fo{flex:none;border:0;padding:0;background:none;cursor:pointer;margin-right:6px;position:relative;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
+.fo .cap{display:flex;width:100%;height:100%;aspect-ratio:auto;padding:8px 6px 8px 14px;box-shadow:none;text-align:left}
+.fo .ini{font-size:32px}
+.fl{position:absolute;left:0;right:0;bottom:0;z-index:1;background:var(--ac);color:var(--acx);font-size:10px;font-weight:600;text-align:center;padding:3px 0}
+.sec{font:600 17px/1.2 Literata,Georgia,serif;margin:8px 0 6px}
+#hi{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:820px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{min-width:0;cursor:pointer}
+.cap{position:relative;aspect-ratio:2/3;border-radius:3px 8px 8px 3px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px 10px 18px;box-shadow:0 2px 0 var(--ln)}
+.cap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.28)}
+.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ini{font:600 54px/1 Literata,Georgia,serif;opacity:.9}
+.gn{font-size:12px;opacity:.85}
+.st{position:absolute;top:8px;right:8px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#fff;color:#1c2622}
+.st.l{background:var(--ok);color:#fff}.st.n{background:var(--gold);color:#1c1c1c}.st.c{background:var(--red);color:#fff}
+.ti{font:600 15px/1.25 Literata,Georgia,serif;margin:8px 0 2px}
+.au{color:var(--mu);font-size:13px}
+.dtb{display:flex;gap:14px;margin:12px 0}
+.dcv{width:112px;aspect-ratio:2/3;flex:none;border-radius:3px 8px 8px 3px;background:#5a6b62;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font:600 40px Literata,Georgia,serif}
+.dcv img{width:100%;height:100%;object-fit:cover}
+.dti{min-width:0;flex:1}
+.dau{font:600 16px/1.3 Literata,Georgia,serif}
+.dmt{color:var(--mu);font-size:13px;margin:4px 0 10px}
+.pgl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}
+.pgl input{padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);width:100%}
+.stb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stb .chip{text-align:center}
+.hd h2{font-size:18px;line-height:1.25;padding-right:8px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:13px 18px;border:0;border-radius:99px;background:var(--ac);color:var(--acx);font:600 15px Figtree,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}
+.ov{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden],.tt[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.hd h2{font:600 20px Literata,Georgia,serif;margin:0}
+.xb{border:0;background:none;font-size:20px;color:var(--tx);padding:6px 10px;cursor:pointer}
+.tools,.srch{display:flex;gap:8px;margin:12px 0}
+.btn{flex:1;text-align:center;padding:11px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;font:inherit;color:var(--tx)}
+.srch input{flex:2;min-width:0;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.msg{color:var(--mu);font-size:13px;min-height:18px}
+video{width:100%;border-radius:10px;margin-top:8px}
+.rz{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;margin:6px 0;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;font:inherit;color:var(--tx)}
+.rz img{width:38px;height:56px;object-fit:cover;border-radius:3px;flex:none;background:var(--ln)}
+.rz b{display:block;font-size:14px}
+.rz span{color:var(--mu);font-size:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.f label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}
+.f .w{grid-column:1/-1}
+.f input{padding:9px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);width:100%}
+.pri{width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.rm{margin-top:6px;font:inherit;font-size:12px;color:var(--mu);background:none;border:1px solid var(--ln);border-radius:8px;padding:3px 8px;cursor:pointer}
+.tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cg button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:4px;cursor:pointer;color:var(--tx);font:inherit;font-size:11px}
+.cg img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:var(--ln)}
+
+</style>
+</head>
+<body>
+<header><div class="hl"><div><h1>Minha estante</h1><p class="sub" id="sub"></p></div><div class="big"><b id="tot">0</b><span>livros</span></div></div></header>
+<nav><button id="b1" aria-pressed="true">Estante</button><button id="b2" aria-pressed="false">Comprei, não li</button><button id="b3" aria-pressed="false">Estatísticas</button></nav>
+<main>
+<section id="v1">
+<p class="intro" id="intro" hidden>Livros que você comprou e ainda não leu. Toque em um livro para ver os detalhes e marcar como lido.</p>
+<div class="bar">
+<input type="search" id="q" placeholder="Buscar por título ou autoria" aria-label="Buscar">
+<div class="chips" id="stc"></div>
+<div class="sels">
+<select id="fm" aria-label="Formato" hidden></select><select id="tp" aria-label="Tipo"></select>
+<select id="gn" aria-label="Gênero literário"></select><select id="lc" aria-label="Continente"></select>
+<select id="pa" aria-label="País"></select><select id="so" aria-label="Ordenar"><option value="t">Ordem: título</option><option value="a">Ordem: autoria</option><option value="y">Ordem: ano de leitura</option><option value="p">Ordem: páginas</option></select>
+</div>
+<div><button class="rs0" id="rs">Limpar filtros</button></div>
+</div>
+<div id="hi"><h2 class="sec">Últimos adicionados e comprados para ler</h2>
+<div class="leg"><span><i class="dot l"></i>Lido</span><span><i class="dot n"></i>Não lido</span><span><i class="dot c"></i>Comprei, não li</span><span><i class="dot a"></i>Lendo agora</span></div>
+<div class="shelves" id="sh"></div></div>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="gr"></div>
+</section>
+<section id="v2" hidden></section>
+</main>
+<button class="fab" id="add" type="button">+ Adicionar livro</button>
+<div class="tt" id="tt" hidden></div>
+<div id="hv" hidden></div>
+<div class="ov" id="dt" hidden><div class="sh">
+<div class="hd"><h2 id="dtt"></h2><button class="xb" id="dtx" type="button" aria-label="Fechar">✕</button></div>
+<div class="dtb"><div class="dcv" id="dcv"></div><div class="dti"><div class="dau" id="dau"></div><div class="dmt" id="dmt"></div>
+<label class="pgl">Páginas (aproximado)<input type="number" id="dpg" inputmode="numeric" min="0" max="5000"></label></div></div>
+<div class="stb" id="stb"><button class="chip" data-s="a" type="button">Lendo agora</button><button class="chip" data-s="l" type="button">Lido</button><button class="chip" data-s="n" type="button">Não lido</button><button class="chip" data-s="c" type="button">Comprei, não li</button><button class="chip" data-s="x" type="button">Sem status</button></div>
+<div class="msg" id="dms"></div>
+<div class="tools"><button class="btn" id="dcp" type="button">Trocar capa</button><button class="btn" id="ded" type="button">Editar dados</button><button class="btn" id="drm" type="button" hidden>Remover</button></div>
+</div></div>
+<div class="ov" id="pk" hidden><div class="sh"><div class="hd"><h2 id="pkt">Escolher capa</h2><button class="xb" id="pkx" type="button" aria-label="Fechar">✕</button></div>
+<div class="msg" id="pkm"></div><button class="pri" id="pk1" type="button" hidden style="margin:8px 0">Usar o 1º resultado</button><div class="cg" id="pkgrid"></div><label class="btn" style="display:block;margin:10px 0;text-align:center">Escolher arquivo da imagem (JPG, PNG ou WebP)<input type="file" id="pkf" accept="image/*" hidden></label><a class="btn" id="pkg" target="_blank" rel="noopener" style="display:block;margin:10px 0;text-decoration:none">Procurar no Google Imagens (abre outra aba)</a>
+<div class="srch"><input type="text" id="pku" placeholder="Endereço da imagem"><button class="btn" id="pkc" type="button" style="flex:1">Colar</button></div><div class="msg" id="pkm2"></div><button class="pri" id="pkb" type="button" style="margin-bottom:10px">Usar esta capa</button>
+<button class="rm" id="pkr" type="button">Voltar à capa automática</button></div></div>
+<div class="ov" id="ov" hidden><div class="sh">
+<div class="hd"><h2 id="mt">Novo livro</h2><button class="xb" id="x" type="button" aria-label="Fechar">✕</button></div>
+<div class="tools">
+<label class="btn">📷 Foto da capa<input type="file" id="ph" accept="image/*" capture="environment" hidden></label>
+<button class="btn" id="sc" type="button">▥ Código de barras</button>
+</div>
+<video id="vd" playsinline muted hidden></video>
+<div class="msg" id="msg"></div>
+<div class="srch"><input type="text" id="sq" placeholder="Título, autoria ou ISBN"><button class="btn" id="go" type="button" style="flex:1">Buscar</button></div>
+<div id="res"></div>
+<div class="f">
+<label class="w">Título<input type="text" id="nt" autocomplete="off"></label><div class="w" id="sug"></div>
+<label class="w">Autoria<input type="text" id="na"></label>
+<label hidden>Formato<select id="nf"><option>Físico</option></select></label>
+<label>Tipo<select id="nm"></select></label>
+<label>Gênero literário<input type="text" id="ng" list="dg"></label>
+<label>País<input type="text" id="np" list="dp"></label>
+<label>Continente<select id="nc"></select></label>
+<label>Status<select id="ns"><option value="x">Sem status</option><option value="l">Lido</option><option value="n">Não lido</option><option value="c">Comprei, não li</option><option value="a">Lendo agora</option></select></label>
+<label class="w">Ano de leitura (opcional)<input type="number" id="ny" inputmode="numeric" min="1900" max="2100"></label>
+</div>
+<datalist id="dg"></datalist><datalist id="dp"></datalist>
+<button class="pri" id="sv" type="button">Salvar na estante</button>
+<button class="rm" id="cfg2" type="button" style="margin:12px 8px 0 0">Conectar por link CSV</button><button class="rm" id="cfg" type="button" style="margin:12px 8px 0 0">Conectar planilha</button><button class="rm" id="bkp" type="button" style="margin-top:12px">Baixar cópia dos livros adicionados</button>
+</div></div>
+
+<script>
+const BAKED="https://script.google.com/macros/s/AKfycbwLgVv6XBuhFdJzfwzlF9juPzJ8zdzbDFwLMPuqUeKfFQ-SdbNwZYp4ldSb1M9NvMcwwQ/exec";
+const $=s=>document.getElementById(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lr=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const SU=lg("sheetUrl")==="-"?"":(lg("sheetUrl")||BAKED);
+const CSV=[lg("csvF")].filter(Boolean);
+const D=[{"t":"PESCADOR DE POESIAS","a":"Bibizerro","p":"Brasil","c":"América do Sul","g":"Lírico","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"POESIA BIOLUMINESCENTE","a":"Bibizerro","p":"Brasil","c":"América do Sul","g":"Lírico","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"O CAMINHO DOS REIS","a":"Brandon Sanderson","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"OGIVA","a":"Bruno Zago","p":"Brasil","c":"América do Sul","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"O QUARTO ALEMÃO","a":"Carla Maliandi","p":"Argentina","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"A QUEDA DE HYPERION","a":"Dan Simmons","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"ENXURRADA","a":"Getúlio Ribeiro, Emílio Sene, Cleo Ferreira","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Graphic Novel","y":2025},{"t":"TERRA FRESCA DA SUA TUMBA","a":"Giovana Rivero","p":"Bolívia","c":"América do Sul","g":"Suspense/Terror","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"O ETERNAUTA","a":"Héctor Oesterheld, Francisco Solano López","p":"Argentina","c":"América do Sul","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"O ETERNAUTA 2","a":"Héctor Oesterheld, Francisco Solano López","p":"Argentina","c":"América do Sul","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"DECADÊNCIA","a":"Inio Asano","p":"Japão","c":"Ásia","g":"Ficção","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"A CASA DOS ESPÍRITOS","a":"Isabel Allende","p":"Chile","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"DIÁRIO DO MEU PAI","a":"Jiro Tanihuchi","p":"Japão","c":"Ásia","g":"Ficção","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"CAPITÃES DA AREIA","a":"Jorge Amado","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"BERSERK 1","a":"Kentaro Miura","p":"Japão","c":"Ásia","g":"Fantasia","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"A MORTE DE IVAN ILITCH","a":"Liev Tólstoi","p":"Rússia","c":"Eurásia","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"COMO PEDRA","a":"Luckas Iohanathan","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"A SAGA DE ELRIC","a":"Michael Moorcock","p":"Inglaterra","c":"Europa","g":"Fantasia","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"UM SANTO EM MARTE","a":"Rogério de Campos","p":"Brasil","c":"América do Sul","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"SPAWN ORIGENS 1","a":"Todd McFarlane","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"A MUSICA DE MARIE","a":"Usumaru Furuya","p":"Japão","c":"Ásia","g":"Sci-Fi","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"MY BROKEN MARIKO","a":"Waka Hirako","p":"Japão","c":"Ásia","g":"Ficção","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"MUSHISHI 1","a":"Yuki Urushibara","p":"Japão","c":"Ásia","g":"Fantasia","s":"l","f":"Físico","m":"Mangá","y":2025},{"t":"VIDA A VENDA","a":"Yukio Mishima","p":"Japão","c":"Ásia","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2025},{"t":"É SOLITÁRIO NO CENTRO DA TERRA","a":"Zoe Thorogood","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel","y":2025},{"t":"MAR DA TRANQUILIDADE","a":"Emily St. John Mandel","p":"Canadá","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro","cl":1,"y":2026},{"t":"A VIDA E AS MORTES DE SEVERINO OLHO DE DENDÊ","a":"Ian Fraser","p":"Brasil","c":"América do Sul","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"GALÁPAGOS","a":"Kurt Vonnegut","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"A CEGUEIRA IMINENTE DE BILLIE SCOTT","a":"Zoe Thorogood","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel","y":2026},{"t":"ESPADACHIM DE CARVÃO 1","a":"Afonso Solano","p":"Brasil","c":"América do Sul","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"ESPADACHIM DE CARVÃO 2","a":"Afonso Solano","p":"Brasil","c":"América do Sul","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"DIAS DE AREIA","a":"Aimee de Jongh","p":"Holanda","c":"Europa","g":"Não Ficção","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"ALIEN - O OITAVO PASSAGEIRO","a":"Alan Dean Foster","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"WATCHMEN","a":"Alan Moore, Dave Gibbons","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Graphic Novel"},{"t":"ADMIRÁVEL MUNDO NOVO","a":"Aldous Huxley","p":"Inglaterra","c":"Europa","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"ESTATUTO DA CIDADE E O PLANO DIRETOR MUNICIPAL","a":"Alexandre Sturion de Paula","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"O DEMONOLOGISTA","a":"Andrew Piper","p":"Canadá","c":"América do Norte","g":"Suspense/Terror","s":"l","f":"Físico","m":"Livro"},{"t":"GESTÃO DE ALTA PERFORMANCE","a":"Andrew S. Groove","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"LARANJA MECÂNICA","a":"Anthony Burgess","p":"Inglaterra","c":"Europa","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"O PEQUENO PRÍNCIPE","a":"Antoine de Saint Exuperi","p":"França","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"A PENA E A LEI","a":"Ariano Suassuna","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"AS CONCHAMBRANÇAS DE QUADERNA","a":"Ariano Suassuna","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"AUTO DA COMPADECIDA","a":"Ariano Suassuna","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"PIQUENIQUE NA ESTRADA","a":"Arkhádi Strugátski, Boris Strugátski","p":"Rússia","c":"Eurásia","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"MAUS","a":"Art Spiegelman","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"TERRIVEIS MESTRES - BOX - Livro 3","a":"Arthur Conan Doyle","p":"Escócia","c":"Europa","g":"Policial","f":"Físico","m":"Livro"},{"t":"ROUBE COMO UM ARTISTA","a":"Austin Kleon","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"VINCENT","a":"Barbara Stok","p":"Holanda","c":"Europa","g":"Não Ficção","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"O ANDARILHO","a":"Bernard Cornwell","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O ARQUEIRO","a":"Bernard Cornwell","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O HEREGE","a":"Bernard Cornwell","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O LEITOR","a":"Bernhard Schlink","p":"Alemanha","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"SOCIEDADE DO CANSAÇO","a":"Byung-Chul Han","p":"Coreia do Sul","c":"Ásia","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"COMO DECIFRAR ARQUITETURA","a":"Carol Davidson Cragoe","p":"Inglaterra","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"O MUNDO SE DESPEDAÇA","a":"Chinua Achebe","p":"Nigéria","c":"África","g":"Ficção","f":"Físico","m":"Livro"},{"t":"ALIEN - RIO DE SOFRIMENTO","a":"Christopher Golden","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"CLUBE DA LUTA 2","a":"Chuck Palahniuk","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"CONDENADA","a":"Chuck Palahniuk","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"APRENDENDO A VIVER","a":"Clarice Lispector","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O TEMPO","a":"Clarice Lispector","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"TEORIA DA ARTE","a":"Cynthia Freeland","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"HYPERION","a":"Dan Simmons","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"ENDYMION","a":"Dan Simmons","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"100 DISCOS PARA CONHECER AGUARDELA","a":"Daniel Gil Lopes","p":"Brasil","c":"América do Sul","g":"Fantasia","s":"n","f":"Físico","m":"Graphic Novel"},{"t":"A DIVINA COMÉDIA","a":"Dante Alighieri","p":"Itália","c":"Europa","g":"Lírico","f":"Físico","m":"Livro"},{"t":"O POVO BRASILEIRO","a":"Darcy Ribeiro","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"ALIEN - SALVAÇÃO","a":"Dave Gibbons, Mike Mignola","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"ILUMINAÇÃO TEORIA E PROJETO","a":"Délio Pereira Guerrini","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"TUDO SOBRE ARQUITETURA","a":"Denna Jones","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"79 FILMES PARA ASSISTIR ENQUANTO DIRIGE","a":"Diversos","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A PRODUÇÃO DO ESPAÇO URBANO","a":"Diversos","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"AS CRÔNICAS DE MARTE","a":"Diversos","p":"Diversos","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"CIDADES EM TRANSFORMAÇÃO","a":"Diversos","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"GRANDES PINTURAS","a":"Diversos","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"O CAMPO AMPLIADO DA ARQUITETURA","a":"Diversos","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"S.","a":"Doug Dorst, J. J. Abrams","p":"EUA","c":"América do Norte","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O GUIA DO MOCHILEIRO DAS GALÁXIAS","a":"Douglas Adams","p":"Inglaterra","c":"Europa","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"TERRIVEIS MESTRES - BOX - Livro 1","a":"EDGAR ALAN POE","p":"EUA","c":"América do Norte","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"A NATUREZA DA ARTE","a":"Edmond Couchot","p":"França","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"A LEBRE COM OLHOS DE ÂMBAR","a":"Edmund De Waal","p":"Inglaterra","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O CAMINHO DA PORCELANA","a":"Edmund de Waal","p":"Inglaterra","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"AS VEIAS ABERTAS DA AMERICA LATINA","a":"Eduardo Galeano","p":"Uruguai","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"ESTAÇÃO ONZE","a":"Emily St. John Mandel","p":"Canadá","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"O VELHO E O MAR","a":"Ernest Hemingway","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A HISTÓRIA DA ARTE","a":"Ernst Gombrich","p":"Inglaterra","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"ARTE DE PROJETAR EM ARQUITETURA","a":"Ernst Neufert","p":"Alemanha","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"CRIATIVIDADE E PROCESSOS DE CRIAÇÃO","a":"Fayga Ostrower","p":"Polônia","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"O LIVRO DO DESASSOSSEGO","a":"Fernando Pessoa","p":"Portugal","c":"Europa","g":"Lírico","f":"Físico","m":"Livro"},{"t":"GOSTARIA QUE VOCÊ ESTIVESSE AQUI","a":"Fernando Scheller","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"O JOGADOR","a":"Fiódor Dostoievski","p":"Rússia","c":"Eurásia","g":"Ficção","f":"Físico","m":"Livro"},{"t":"DUNA - GRAPHIC NOVEL","a":"Frank Herbert","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"GATACA","a":"Frank Thilliez","p":"França","c":"Europa","g":"Policial","s":"l","f":"Físico","m":"Livro"},{"t":"A METAMORFOSE","a":"Franz Kafka","p":"Áustria","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"PÍLULAS AZUIS","a":"Frederik Peters","p":"Suiça","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"AMBIENTES QUE INSPIRAM","a":"Gabriela Sartori","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"A REVOLUÇÃO DOS BICHOS","a":"George Orwell","p":"Inglaterra","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A DANCA DOS DRAGÕES","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"A FÚRIA DOS REIS","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"A GUERRA DOS TRONOS","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"A TORMENTA DE ESPADAS","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O CAVALEIRO DOS SETE REINOS","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"O FESTIM DOS CORVOS","a":"George R. R. Martin","p":"EUA","c":"América do Norte","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"HISTÓRIA","a":"Gilberto Cotrin","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"THE GROWNUP","a":"Gillian Flynn","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"DENTRO DO NEVOEIRO","a":"Guilherme Wisnik","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"MADAME BOVARY","a":"Gustave Flaubert","p":"França","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"O SORRISO DA HIENA","a":"Gustavo Ávila","p":"Brasil","c":"América do Sul","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"TERRIVEIS MESTRES - BOX - Livro 2","a":"H. P. Lovecraft","p":"EUA","c":"América do Norte","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"O LOBO DA ESTEPE","a":"Hermann Hesse","p":"Alemanha","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"SIDHARTA","a":"Hermann Hesse","p":"Alemanha","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"DEMIAN","a":"Hermann Hesse","p":"Alemanha","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"CONTOS DE AMOR, DE LOUCURA E DE MORTE","a":"Horacio Quiroga","p":"Uruguai","c":"América do Sul","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"BOA NOITE PUNPUN","a":"Inio Asano","p":"Japão","c":"Ásia","g":"Ficção","f":"Físico","m":"Mangá"},{"t":"A SEGUNDA FUNDAÇÃO","a":"Isaac Asimov","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"FUNDAÇÃO","a":"Isaac Asimov","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"FUNDAÇÃO E IMPÉRIO","a":"Isaac Asimov","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"OBLOMOV","a":"Ivan Gontcharóv","p":"Rússia","c":"Eurásia","g":"Ficção","s":"n","f":"Físico","m":"Livro"},{"t":"O APANHADOR NO CAMPO DE CENTEIO","a":"J. D. Salinger","p":"EUA","c":"América do Norte","g":"Ficção","f":"Físico","m":"Livro"},{"t":"MESTRE GIL DE HAN","a":"J. R. R. Tolkien","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O HOBBIT","a":"J. R. R. Tolkien","p":"Inglaterra","c":"Europa","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"O SENHOR DOS ANÉIS","a":"J. R. R. Tolkien","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"O SILMARILLION","a":"J. R. R. Tolkien","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"OS FILHOS DE HÚRIN","a":"J. R. R. Tolkien","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"ALIEN - MAR DE ANGÚSTIA","a":"James A. Moore","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"CIDADE PARA PESSOAS","a":"Jan Gehl","p":"Dinamarca","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"ANIQUILAÇÃO","a":"Jeff Vardermeer","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"GUARDIÕES DO LOUVRE","a":"Jiro Taniguchi","p":"Japão","c":"Ásia","g":"Ficção","s":"l","f":"Físico","m":"Mangá"},{"t":"MANUAL DO ARQUITETO DESCALÇO","a":"Johan van Lengen","p":"Holanda","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"O LIVRO DAS PROVAS","a":"John Banville","p":"Irlanda","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"PARAÍSO PERDIDO","a":"John Milton","p":"Inglaterra","c":"Europa","g":"Lírico","f":"Físico","m":"Livro"},{"t":"A LINGUAGEM CLÁSSICA DA ARQUITETURA","a":"John Summerson","p":"Inglaterra","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"STONER","a":"John Williams","p":"EUA","c":"América do Norte","g":"Ficção","f":"Físico","m":"Livro"},{"t":"SENHORA","a":"José de Alencar","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"TIL","a":"José de Alencar","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"ENSAIO SOBRE A CEGUEIRA","a":"José Saramago","p":"Portugal","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O CORAÇÃO DAS TREVAS","a":"Joseph Conrad","p":"Inglaterra","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O MUNDO DE SOFIA","a":"Josten Gaarder","p":"Noruega","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"INFRAESTRUTURA URBANA","a":"Juan Luis Mascaró","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"SUSTENTABILIDADE EM URBANIZAÇÕES DE PEQUENO PORTE","a":"Juan Luis Mascaró","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"A IMAGEM CORPORIFICADA","a":"Juhani Pallasma","p":"Finlândia","c":"Europa","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"O CAMINHO DO ARTISTA","a":"Julia Cameron","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"TUDO SOBRE FOTOGRAFIA","a":"Juliet Hacking","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"A VOLTA AO MUNDO EM 80 DIAS","a":"Julio Verne","p":"França","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"MANIFESTO DO PARTIDO COMUNISTA","a":"Karl Marx","p":"Alemanha","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"A HISTÓRIA SECRETA DA CRIATIVIDADE","a":"Kevin Ashton","p":"Inglaterra","c":"Europa","g":"Didático","f":"Físico","m":"Livro"},{"t":"O SILÊNCIO DAS MONTANHAS","a":"Khaled Hosseini","p":"Afeganistão","c":"Oriente Médio","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O QUE TEM DE MAIS LINDO...","a":"Kurt Vonnegut","p":"EUA","c":"América do Norte","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"MATADOURO CINCO","a":"Kurt Vonnegut","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"ADOÇÃO DO PARTIDO NA ARQUITETURA","a":"Laert Pedreira Neves","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"A NOITE DOS PALHAÇOS MUDOS","a":"Laerte","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"A INSUSTENTÁVEL LEVEZA DO SER","a":"Laerte","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"FLÁVIO DE CARVALHO","a":"Luiz Camilio Osorio","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"A MENINA QUE TINHA DONS","a":"M. R. Carey","p":"Inglaterra","c":"Europa","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"DON CASMURRO","a":"Machado de Assis","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"WINE FOLLY","a":"Madeline Puckete","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"O CONTO DA AIA","a":"Margaret Atwood","p":"Canadá","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"O TEMPO, ESSE GRANDE ESCULTOR","a":"Marguerite Yourgenar","p":"Bélgica","c":"Europa","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"MÓVEL MODERNO NO BRASIL","a":"Maria Cecília Loschiavo dos Santos","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"MACUNAIMA","a":"Mário de Andrade","p":"Brasil","c":"América do Sul","g":"Ficção","f":"Físico","m":"Livro"},{"t":"LEOPARDO NEGRO, LOBO VERMELHO","a":"Marlon James","p":"Jamaica","c":"América Central e Caribe","g":"Fantasia","f":"Físico","m":"Livro"},{"t":"PRINCÍPIOS BIOCLIMATICOS PARA DESENHO URBANO","a":"Marta Adriana Busto Romero","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"DECORA","a":"Maurício Arruda","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"ACABADORA","a":"Michela Murgia","p":"Itália","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"O MESTRE E MARGARIDA","a":"Mikhail Bulgákov","p":"Rússia","c":"Eurásia","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"PROJETANDO ESPAÇOS","a":"Mirian Gurgel","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"SANDMAN","a":"Neil Gaiman","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Graphic Novel"},{"t":"SANDMAN 2","a":"Neil Gaiman","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Graphic Novel"},{"t":"SANDMAN 3","a":"Neil Gaiman","p":"Inglaterra","c":"Europa","g":"Fantasia","f":"Físico","m":"Graphic Novel"},{"t":"DEUSES AMERICANOS","a":"Neil Gaiman","p":"Inglaterra","c":"Europa","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"O FANTASMA DE CANTERVILLE","a":"Oscar Wilde","p":"Irlanda","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"O RETRATO DE DORIAN GRAY","a":"Oscar Wilde","p":"Irlanda","c":"Europa","g":"Suspense/Terror","s":"l","f":"Físico","m":"Livro"},{"t":"A MÃO ESQUERDA DE DEUS","a":"Paul Hoffman","p":"Inglaterra","c":"Europa","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"MAQUETES DE PAPEL","a":"Paulo Mendes da Rocha","p":"Brasil","c":"América do Sul","g":"Didático","s":"l","f":"Físico","m":"Livro"},{"t":"OBSESSÃO","a":"Pete Dexter","p":"EUA","c":"América do Norte","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A VIDA SECRETA DAS ÁRVORES","a":"Peter Wohlleben","p":"Alemanha","c":"Europa","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"ANDROIDES SONHAM COM OVELHAS ELÉTRICAS?","a":"PHILIP K. DICK","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"TUDO SOBRE CINEMA","a":"Philip Kemp","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"ALIEN - LINHAGEM DE SANGUE","a":"Phillip Kennedy, Salvador Larroca","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"ALIEN - RENASCIMENTO","a":"Phillip Kennedy, Salvador Larroca","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Graphic Novel"},{"t":"MAPA DOS DIAS","a":"Ramsom Riggs","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"O ORFANATO DA SRTA. PELEGRINI PARA CRIANÇAS PECULIARES","a":"Ramsom Riggs","p":"EUA","c":"América do Norte","g":"Fantasia","s":"l","f":"Físico","m":"Livro"},{"t":"SÃO PAULO NAS ALTURAS","a":"Raul Justes Lores","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"FAHRENHEIT 451","a":"Ray Bradbury","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"O ÁRABE DO FUTURO","a":"Riad Sattouf","p":"França","c":"Europa","g":"Ficção","f":"Físico","m":"Graphic Novel"},{"t":"ENVIESADOS","a":"Rian Dutra","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"RITA LEE - UMA AUTOBIOGRAFIA","a":"Rita Lee","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"PSICOSE","a":"Robert Bloch","p":"EUA","c":"América do Norte","g":"Suspense/Terror","s":"l","f":"Físico","m":"Livro"},{"t":"O REI DE AMARELO","a":"Robert W. Chambers","p":"EUA","c":"América do Norte","g":"Suspense/Terror","s":"l","f":"Físico","m":"Livro"},{"t":"AS AVENTURAS DE PEDRO MALASARTES","a":"S. A. Teixeira","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"SOBRE A BREVIDADE DA VIDA","a":"Seneca","p":"Espanha","c":"Europa","g":"Lírico","f":"Físico","m":"Livro"},{"t":"ARQUITETURA NO DIVÃ","a":"Shirlei Zonis","p":"Brasil","c":"América do Sul","g":"Didático","s":"l","f":"Físico","m":"Livro"},{"t":"TUDO SOBRE ARTE","a":"Stephen Farthing","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"DOUTOR SONO","a":"Stephen King","p":"EUA","c":"América do Norte","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"EMERGÊNCIA","a":"Steven Johnson","p":"EUA","c":"América do Norte","g":"Didático","f":"Físico","m":"Livro"},{"t":"A GUERRA NÃO TEM ROSTO DE MULHER","a":"Svletana Aleksiévitch","p":"Ucrânia","c":"Eurásia","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"PSICOLOGIA AMBIENTAL","a":"Sylvia Cavalcante","p":"Brasil","c":"América do Sul","g":"Didático","f":"Físico","m":"Livro"},{"t":"TADAO ANDO ARQUITETO","a":"Tadao Ando","p":"Japão","c":"Ásia","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"O VERÃO EM QUE MAMÃE TEVE OLHOS VERDES","a":"Tatiana Tibuleac","p":"Moldávia","c":"Eurásia","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"O CÉREBRO AUTISTA","a":"Temple Grandin","p":"EUA","c":"América do Norte","g":"Não Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A EXPEDIÇÃO KON TIKI","a":"Thor Heyerdahl","p":"Noruega","c":"Europa","g":"Ficção","f":"Físico","m":"Livro"},{"t":"ALIEN - SURGIDO DAS TREVAS","a":"Tim Lebbon","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"l","f":"Físico","m":"Livro"},{"t":"UM CÂNTICO PARA LEIBOWITZ","a":"Walter M. Miller Jr.","p":"EUA","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"NEUROMANCER","a":"William Gibson","p":"Canadá","c":"América do Norte","g":"Sci-Fi","f":"Físico","m":"Livro"},{"t":"SENHOR DAS MOSCAS","a":"William Golding","p":"Inglaterra","c":"Europa","g":"Ficção","s":"l","f":"Físico","m":"Livro"},{"t":"A NONA CONFIGURAÇÃO","a":"William Peter Blatty","p":"EUA","c":"América do Norte","g":"Suspense/Terror","f":"Físico","m":"Livro"},{"t":"HAMLET","a":"William Shakespeare","p":"Inglaterra","c":"Europa","g":"Lírico","f":"Físico","m":"Livro"},{"t":"LINA BO BARDI - O QUE EU QUERIA ERA SER HISTÓRIA","a":"Zeuler R. Lima","p":"Brasil","c":"América do Sul","g":"Não Ficção","f":"Físico","m":"Livro"},{"t":"LINHA DO TEMPO","a":"Michael Crichton","p":"EUA","c":"América do Norte","g":"Sci-Fi","s":"n","f":"Físico","m":"Livro"},{"t":"MAPA DE SAL E ESTRELAS","a":"Zeyn Joukhadar","p":"Síria","c":"Oriente Médio","g":"Ficção","s":"n","f":"Físico","m":"Livro"},{"t":"CEM ANOS DE SOLIDÃO","a":"Gabriel Garcia Marques","p":"Colômbia","c":"América do Sul","g":"Ficção","s":"n","f":"Físico","m":"Livro"},{"t":"CARTOGRAFIA PARA CAMINHOS INCERTOS","a":"Ian Fraser","p":"Brasil","c":"América do Sul","g":"Fantasia","s":"n","f":"Físico","m":"Livro"},{"t":"KALOCAÍNA","a":"Karin Boye","p":"Suécia","c":"Europa","g":"Sci-Fi","s":"n","f":"Físico","m":"Livro"},{"t":"E SE EU MORRER AMANHÃ?","a":"Filipe Fonseca Silva","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"O SOM DO RUGIDO DA ONÇA","a":"Micheliny Verunschk","p":"Brasil","c":"América do Sul","g":"Ficção","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"BANHO DE LUA","a":"Yanick Lahens","p":"Haiti","c":"América Central e Caribe","g":"Ficção","s":"n","f":"Físico","m":"Livro"},{"t":"BOM DIA, INVERNO","f":"Físico"},{"t":"A GUERRA DA PAPOULA","a":"R F Kuang","p":"China","c":"Ásia","g":"Fantasia","s":"l","f":"Físico","m":"Livro","y":2026},{"t":"UM DIA TODOS DIRÃO TEREM SIDO CONTRA","f":"Físico"},{"t":"DETALHE MENOR","f":"Físico"},{"t":"FÓSSIL DOS SONHOS","a":"Satoshi Kon","p":"Japão","c":"Ásia","g":"Sci-Fi","s":"l","f":"Físico","m":"Mangá","y":2026},{"t":"AOS PÉS DA LETRA","c":"América do Sul","f":"Físico"},{"t":"SATANTANGÓ","c":"Europa","f":"Físico"},{"t":"PALAVRAS DE RADIÂNCIA","c":"América do Norte","f":"Físico"},{"t":"A REPÚBLICA DO DRAGÃO","c":"Ásia","f":"Físico"},{"t":"O PROBLEMA DOS TRÊS CORPOS","c":"Ásia","f":"Físico"},{"t":"INCAL","f":"Físico"},{"t":"O LIVREIRO DE GAZA","f":"Físico"},{"t":"ACIDENTE EM ANTARES","c":"América do Sul","f":"Físico"}];
+(()=>{try{if(!SU)JSON.parse(lg("novos")||"[]").forEach(b=>D.push(b))}catch(e){}})();
+const SW=new Set("de da do das dos e a o as os para com em no na nos nas um uma por ao à the of and to in on".split(" "));
+const nice=s=>s.toLowerCase().split(" ").map((w,i)=>i&&SW.has(w)?w:w.replace(/^([("“]?)(.)/,(m,p,c)=>p+c.toUpperCase())).join(" ");
+const ST={l:"Lido",n:"Não lido",c:"Comprei, não li",a:"Lendo agora",x:"Sem status"};
+const ck=b=>b.t+"|"+(b.a||"");
+let ED={};try{ED=JSON.parse(lg("edits")||"{}")}catch(e){}
+const saveED=()=>ls("edits",JSON.stringify(ED));
+const okey=b=>b.ok||(b.ok=b.t+"|"+(b.a||""));
+const norm=(b,i)=>{okey(b);b.s=b.s||"x";b.i=i;const e=ED[b.ok];if(e)Object.assign(b,e);b.T=nice(b.t);b.s=b.s||"x"};
+D.forEach(norm);
+const uniq=k=>[...new Set(D.map(b=>b[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+const S={q:"",s:"",f:"",m:"",g:"",c:"",p:"",o:"t"};let tab="e";
+function fill(id,lab,k,key){const e=$(id);const pv=e.value;e.innerHTML=`<option value="">${lab}</option>`+uniq(k).map(v=>`<option>${esc(v)}</option>`).join("");e.value=pv;e.onchange=()=>{S[key]=e.value;draw()}}
+const FL=[["fm","Todos os formatos","f","f"],["tp","Todos os tipos","m","m"],["gn","Todos os gêneros","g","g"],["lc","Todos os continentes","c","c"],["pa","Todos os países","p","p"]];
+const refill=()=>FL.forEach(a=>fill(...a));refill();
+$("so").onchange=e=>{S.o=e.target.value;draw()};
+$("q").oninput=e=>{S.q=e.target.value.toLowerCase();draw()};
+$("stc").innerHTML=[["","Todos"],["l","Lidos"],["n","Não lidos"],["a","Lendo agora"],["x","Sem status"]].map(c=>`<button class="chip" data-s="${c[0]}" aria-pressed="${c[0]===""}">${c[1]}</button>`).join("");
+$("stc").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.s=b.dataset.s;[...$("stc").children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+$("rs").onclick=()=>{Object.assign(S,{q:"",s:"",f:"",m:"",g:"",c:"",p:"",o:"t"});$("q").value="";["fm","tp","gn","lc","pa"].forEach(i=>{$(i).value=""});$("so").value="t";[...$("stc").children].forEach((x,i)=>x.setAttribute("aria-pressed",i===0));draw()};
+/* ---- consulta de capas e páginas ---- */
+const Q=[];let act=0;
+function pump(){while(act<2&&Q.length){const f=Q.shift();act++;f().finally(()=>setTimeout(()=>{act--;pump()},250))}}
+const run=fn=>new Promise(res=>{Q.push(()=>fn().then(res,()=>res(null)));pump()});
+let le="";
+async function jf(u){const n=u.includes("google")?"Google":"Open Library";try{const r=await fetch(u);if(!r.ok){le=n+" respondeu "+r.status;return null}return await r.json()}catch(e){le="sem conexão com "+n;return null}}
+const pgOf=b=>b.pg||+lg("p3:"+ck(b))||0;
+const cover=b=>lg("ko:"+ck(b))||b.k||lg("k3:"+ck(b))||"";
+async function info(b){
+const ti=b.T.replace(/\(.*?\)|:.*$/g,"").trim(),au=b.a?b.a.split(/[,;&]| e /)[0].trim():"",E=encodeURIComponent;let er=false,k=lg("k3:"+ck(b))||"",pg=pgOf(b);
+const need=()=>!(k&&pg);
+const G=async(q,lang)=>{const j=await jf("https://www.googleapis.com/books/v1/volumes?q="+q+(lang?"&langRestrict="+lang:"")+"&maxResults=6&fields=items(volumeInfo(pageCount,imageLinks))");if(!j){er=true;return}
+const I=(j.items||[]).map(x=>x.volumeInfo||{});
+if(!k){const c=I.find(v=>v.imageLinks);if(c){const l=c.imageLinks;k=(l.thumbnail||l.smallThumbnail).replace("http://","https://").replace("&edge=curl","")}}
+if(!pg){const p=I.find(v=>v.pageCount>40);if(p)pg=p.pageCount}};
+const O=async q=>{const j=await jf("https://openlibrary.org/search.json?"+q+"&limit=5&fields=cover_i,number_of_pages_median");if(!j){er=true;return}const X=j.docs||[];
+if(!k){const c=X.find(d=>d.cover_i);if(c)k="https://covers.openlibrary.org/b/id/"+c.cover_i+"-M.jpg"}
+if(!pg){const p=X.find(d=>d.number_of_pages_median>40);if(p)pg=p.number_of_pages_median}};
+const q1="intitle:"+E(ti)+(au?"+inauthor:"+E(au):""),q2=E(ti+" "+au);
+await G(q1,"pt");if(need())await G(q2,"pt");if(need())await G(q1);if(need())await O("title="+E(ti)+(au?"&author="+E(au):""));
+return{k,pg,er:er&&need()}}
+/* ---- lombadas ---- */
+const GC={};let gi=0;
+const hue=g=>{if(!g)return 200;if(!(g in GC))GC[g]=(gi++*47+150)%360;return GC[g]};
+const hs=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
+const sw=b=>Math.round(Math.min(64,Math.max(22,16+(pgOf(b)||280)*0.07)));
+const shh=b=>146+hs(b.t)%7*6;
+function spine(b,w){const h=shh(b),k=hs(b.t),c=colOf(b),bg=c?`hsl(${c[0]} ${c[1]}% ${c[2]}%)`:`hsl(${hue(b.g)} ${30+k%16}% ${24+k%14}%)`,tc=c&&c[2]>58?"#1b1612":"#fff",fs=w<18?9:w<22?10:w<30?11:w<40?12:13;
+return `<button class="sp" type="button" data-i="${b.i}" style="width:${w}px;height:${h}px;background-color:${bg};color:${tc}" aria-label="${esc(b.T)}">${b.s==="x"?"":`<i class="dot ${b.s}"></i>`}<span class="sn" style="font-size:${fs}px">${esc(b.T)}</span>${w>=40&&b.a?`<span class="sa">${esc(b.a)}</span>`:""}</button>`}
+const colOf=b=>{const v=lg("col3:"+ck(b));if(!v)return null;const a=v.split(",").map(Number);return a.length===3&&a.every(x=>x===x)?a:null};
+const colTried=new Set();
+const loadImg=(u,cors)=>new Promise(res=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.referrerPolicy="no-referrer";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+return[Math.round(h),Math.round(Math.min(.8,s)*100),Math.round(Math.min(.82,Math.max(.2,l))*100)]}
+function pixelsColor(im){try{const W=24,H=36,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+let R=0,G=0,B=0,T=0,r2=0,g2=0,b2=0,n=0;
+for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/510,s=mx===mn?0:(mx-mn)/(255-Math.abs(mx+mn-255));
+r2+=r;g2+=g;b2+=b;n++;const w=s*s*(1-Math.abs(l-.5)*1.6);if(w>0){R+=r*w;G+=g*w;B+=b*w;T+=w}}
+if(!n)return null;const c=T/n>.05?[R/T,G/T,B/T]:[r2/n,g2/n,b2/n];return toHsl(c[0],c[1],c[2])}catch(e){return null}}
+async function colorOf(b){const u=cover(b);if(!u)return null;let im=await loadImg(u,true),c=im&&pixelsColor(im);
+if(!c&&/^https?:/.test(u)){im=await loadImg("https://images.weserv.nl/?url="+encodeURIComponent(u.replace(/^https?:\/\//,""))+"&w=48&output=jpg",true);c=im&&pixelsColor(im)}return c}
+function styleSpine(el,b){const c=colOf(b);if(!c)return;el.style.backgroundColor=`hsl(${c[0]} ${c[1]}% ${c[2]}%)`;el.style.color=c[2]>58?"#1b1612":"#fff"}
+async function getColor(b,el){colTried.add(b.i);const c=await colorOf(b);if(!c)return;ls("col3:"+ck(b),c.join(","));if(el&&el.isConnected)styleSpine(el,b)}
+function filt(){return D.filter(b=>(tab==="c"?b.s==="c":(!S.s||b.s===S.s))&&(!S.f||b.f===S.f)&&(!S.m||b.m===S.m)&&(!S.g||b.g===S.g)&&(!S.c||b.c===S.c)&&(!S.p||b.p===S.p)&&(!S.q||(b.t+" "+(b.a||"")).toLowerCase().includes(S.q)))}
+function pack(L){const W=Math.max(240,$("gr").clientWidth-28),R=[];let r=[],w=0;L.forEach(b=>{const x=sw(b);if(r.length&&w+x+3>W){R.push(r);r=[];w=0}r.push(b);w+=x+3});if(r.length)R.push(r);return R}
+const asked=new Set();let rt;
+const sched=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!$("v1").hidden)draw()},900)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,b=D[el.dataset.i],card=el.classList.contains("card");if(!b||asked.has(b.i))return;
+const needInfo=card?!(cover(b)&&pgOf(b)):!pgOf(b),needCol=!card&&!colOf(b)&&!colTried.has(b.i);if(!needInfo&&!needCol)return;asked.add(b.i);
+run(async()=>{const r=needInfo?await info(b):{k:"",pg:0,er:false};if(r.k)ls("k3:"+ck(b),r.k);if(r.pg)ls("p3:"+ck(b),r.pg);if(needCol)await getColor(b,el);return r})
+.then(r=>{if(!r){asked.delete(b.i);return}if(r.k&&card)paintCard(el,b);if(r.pg)sched();else if(r.er)asked.delete(b.i)})}),{rootMargin:"400px"});
+function rank(){const n={};for(let i=D.length-1;i>=0;i--){const f=D[i].f;n[f]=n[f]||0;D[i].rk=n[f]++}}
+const hl=()=>D.filter(b=>b.s!=="a").sort((x,y)=>(y.s==="c")-(x.s==="c")||x.rk-y.rk||(x.f==="Físico"?-1:1)).slice(0,20);
+function faceOut(b,w,h){const u=cover(b);return `<button class="fo card" type="button" data-i="${b.i}" style="width:${w}px;height:${h}px" aria-label="Lendo agora: ${esc(b.T)}"><span class="cap" style="background:hsl(${hue(b.g)} 34% 34%)">${u?`<img referrerpolicy="no-referrer" src="${esc(u)}" alt="Capa de ${esc(b.T)}" onerror="this.remove()">`:""}<span class="ini">${esc(b.T.charAt(0))}</span><span class="fl">Lendo agora</span></span></button>`}
+function shelfHTML(L,A){const W=Math.max(240,$("sh").clientWidth-28),fw=W<500?86:108,fh=Math.round(fw*1.5);let out="";
+for(let r=0;r<2;r++){const row=L.slice(r*10,r*10+10),fo=A[r];if(!row.length&&!fo)break;
+const avail=W-(fo?fw+9:0),nat=row.map(sw),sum=nat.reduce((a,b)=>a+b,0)||1,gaps=3*Math.max(0,row.length-1);let k=sum+gaps>avail?(avail-gaps)/sum:1,ws=[];
+for(let t=0;t<8;t++){ws=nat.map(x=>Math.max(14,Math.round(x*k)));if(ws.reduce((a,b)=>a+b,0)+gaps<=avail)break;k*=.92}
+out+=`<div class="row">${fo?faceOut(fo,fw,fh):""}${row.map((b,i)=>spine(b,ws[i])).join("")}</div>`}return out}
+function card(b){const u=cover(b);
+return `<article class="card" data-i="${b.i}"><div class="cap" style="background:hsl(${hue(b.g)} 34% 34%)">${u?`<img referrerpolicy="no-referrer" src="${esc(u)}" alt="Capa de ${esc(b.T)}" loading="lazy" onerror="this.remove()">`:""}${b.s==="x"?"":`<span class="st ${b.s}">${ST[b.s]}</span>`}<span class="ini">${esc(b.T.charAt(0))}</span><span class="gn">${esc(b.g||"")}</span></div><div class="ti">${esc(b.T)}</div><div class="au">${esc(b.a||"Autoria não informada")}</div></article>`}
+function paintCard(el,b){const u=cover(b),cp=el.querySelector(".cap");if(u&&cp&&!cp.querySelector("img")){const im=new Image();im.alt="";im.referrerPolicy="no-referrer";im.onerror=()=>im.remove();im.onload=()=>cp.prepend(im);im.src=u}}
+function draw(){rank();hvHide();
+const cmp=(x,y)=>String(x||"~").localeCompare(String(y||"~"),"pt");
+const act=S.q||S.s||S.f||S.m||S.g||S.c||S.p,showHi=tab==="e"&&!act;
+$("hi").hidden=!showHi;const H=showHi?hl():[],A=showHi?D.filter(b=>b.s==="a").slice(0,2):[],hid=new Set([...H,...A].map(b=>b.i));
+if(showHi)$("sh").innerHTML=shelfHTML(H,A);
+const L=filt().filter(b=>!hid.has(b.i)).sort(S.o==="a"?(x,y)=>cmp(x.a,y.a)||cmp(x.t,y.t):S.o==="y"?(x,y)=>(y.y||0)-(x.y||0)||cmp(x.t,y.t):S.o==="p"?(x,y)=>pgOf(y)-pgOf(x)||cmp(x.t,y.t):(x,y)=>cmp(x.t,y.t));
+$("cnt").textContent=(L.length===1?"1 livro":L.length+" livros")+(showHi?" abaixo das prateleiras":"");
+$("gr").innerHTML=L.length?L.map(card).join(""):`<div class="empty" style="grid-column:1/-1">${tab==="c"?"Nenhum livro marcado como comprado e não lido ainda.":"Nenhum livro encontrado. Tente limpar os filtros."}</div>`;
+document.querySelectorAll("#sh .sp,#sh .fo,#gr .card").forEach(e=>io.observe(e))}
+$("gr").onclick=e=>{const c=e.target.closest(".card");if(c)openDt(D[c.dataset.i])};$("hi").onclick=e=>{const s=e.target.closest(".sp,.card");if(s){hvHide();openDt(D[s.dataset.i])}};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$("v1").hidden)draw()},250)});
+/* ---- detalhes do livro ---- */
+let cur=null,pb=null,editing=null;
+function paintCover(b){const u=cover(b);$("dcv").innerHTML=u?`<img referrerpolicy="no-referrer" src="${esc(u)}" alt="Capa de ${esc(b.T)}">`:esc(b.T.charAt(0))}
+const paintStatus=()=>[...$("stb").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===cur.s));
+function openDt(b){cur=b;$("dtt").textContent=b.T;$("dau").textContent=b.a||"Autoria não informada";
+$("dmt").textContent=[b.f,b.m,b.g,b.p,b.c,b.cl?"Clube do livro":"",b.y?"lido em "+b.y:""].filter(Boolean).join(" · ");
+$("dpg").value=pgOf(b)||"";paintStatus();paintCover(b);$("dms").textContent="";$("drm").hidden=!b.u;$("dt").hidden=false;
+if(!cover(b)){$("dms").textContent="Buscando capa…";run(()=>info(b)).then(r=>{if(cur!==b)return;
+if(r&&r.k){ls("k3:"+ck(b),r.k);paintCover(b);$("dms").textContent=""}else $("dms").textContent=r&&r.er?"Não consegui buscar a capa agora ("+le+").":"Não encontrei a capa. Toque em Trocar capa.";
+if(r&&r.pg&&!pgOf(b)){ls("p3:"+ck(b),r.pg);$("dpg").value=r.pg;sched()}})}}
+$("dtx").onclick=()=>{$("dt").hidden=true;cur=null};$("dt").onclick=e=>{if(e.target===$("dt")){$("dt").hidden=true;cur=null}};
+$("stb").onclick=e=>{const x=e.target.closest("button");if(x&&cur)edit(cur,{s:x.dataset.s})};
+$("dpg").onchange=e=>{if(cur)edit(cur,{pg:parseInt(e.target.value)||0})};
+function modeEdit(on){document.querySelectorAll("#ov .tools,#ov .srch,#res,#sug,#cfg,#cfg2,#bkp,#vd").forEach(e=>{e.style.display=on?"none":""});$("mt").textContent=on?"Editar livro":"Novo livro";$("sv").textContent=on?"Salvar alterações":"Salvar na estante"}
+function openEdit(b){editing=b;modeEdit(true);lists();$("nt").value=b.t;$("na").value=b.a||"";$("ng").value=b.g||"";$("np").value=b.p||"";$("nm").value=b.m||"Livro";$("nc").value=b.c||"";$("ns").value=b.s||"x";$("ny").value=b.y||"";$("nf").value="Físico";msg("");$("sug").innerHTML="";$("res").innerHTML="";$("dt").hidden=true;cur=null;ov.hidden=false}
+function saveEdit(){const b=editing;if(!b)return;const t=$("nt").value.trim();if(!t){msg("Informe o título.");$("nt").focus();return}
+const nz=v=>{v=(v||"").trim();return v?v:null},y=parseInt($("ny").value);
+const p={t,a:nz($("na").value),p:nz($("np").value),c:nz($("nc").value),g:nz($("ng").value),m:nz($("nm").value),y:y||null};
+const oldk=ck(b),st=$("ns").value;okey(b);Object.assign(b,p);b.T=nice(b.t);
+if(b.u)saveAD();else{ED[b.ok]=Object.assign(ED[b.ok]||{},p);saveED()}
+const nk=ck(b);if(nk!==oldk)["ko:","k3:","p3:"].forEach(pre=>{const v=lg(pre+oldk);if(v!==null){ls(pre+nk,v);lr(pre+oldk)}});
+closeM();refill();upSub();draw();
+if(st!==b.s)edit(b,{s:st});else tst(b.u?"Alterações salvas":"Alterações salvas neste aparelho. A planilha não foi alterada.")}
+$("ded").onclick=()=>{if(cur)openEdit(cur)};
+$("dcp").onclick=()=>{if(cur)openPk(cur)};
+$("drm").onclick=()=>{const b=cur;if(!b||!confirm("Remover “"+b.T+"” da estante?"))return;D.splice(b.i,1);D.forEach((x,j)=>{x.i=j});saveAD();refill();$("dt").hidden=true;cur=null;draw();upSub()};
+/* ---- salvar alterações (status e páginas) ---- */
+function csvRows(t){const R=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";R.push(r);r=[]}else c+=ch}
+if(c||r.length){r.push(c);R.push(r)}return R}
+const REVS={"Lido":"l","Não lido":"n","Comprei, não li":"c","Lendo agora":"a"};
+function fromCsv(t,f){return csvRows(t).slice(1).map((r,i)=>{const tt=(r[0]||"").trim();if(!tt)return null;const o={t:tt,f,r:i+2};
+const put=(k,x)=>{x=(x||"").trim();if(x)o[k]=x};put("a",r[1]);put("p",r[2]);put("c",r[3]);put("g",r[4]);put("m",r[7]);put("k",r[10]);
+const s=REVS[(r[5]||"").trim()];if(s)o.s=s;if((r[8]||"").trim())o.cl=1;const y=parseInt(r[9]);if(y)o.y=y;const pg=parseInt(r[11]);if(pg)o.pg=pg;return o}).filter(Boolean)}
+async function raw(){const r=await fetch(SU);if(!r.ok)throw 0;const L=await r.json();if(!Array.isArray(L))throw 0;return L}
+async function sync(q){
+try{let L;
+if(SU)L=await raw();
+else if(CSV.length===1){const T=await Promise.all(CSV.map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()})));L=fromCsv(T[0],"Físico");if(!L.length)throw 0;
+let nv=[];try{nv=JSON.parse(lg("novos")||"[]")}catch(x){}L=L.concat(nv)}
+else return false;
+L=L.filter(b=>b.f!=="Digital");D.length=0;L.forEach(b=>D.push(b));D.forEach(norm);refill();draw();upSub();return true}
+catch(e){if(!q)tst(SU?"Não consegui sincronizar com a planilha. Abra o endereço do script no navegador: ele deve mostrar uma lista de livros começando com [{. Por enquanto, mostrando os dados salvos no site.":"Não consegui ler o link CSV da planilha. Abra o link no navegador: deve mostrar o conteúdo da aba. Por enquanto, mostrando os dados salvos no site.");return false}}
+function edit(b,p){Object.assign(b,p);const k=okey(b);ED[k]=Object.assign(ED[k]||{},p);saveED();if(cur===b)paintStatus();upSub();draw();
+if(!SU){tst("Salvo neste aparelho");return}
+tst("Salvando na planilha…");
+fetch(SU,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({acao:"set",f:b.f,t:b.t,r:b.r},p))})
+.then(()=>new Promise(r=>setTimeout(r,2500))).then(raw).then(L=>{const x=L.find(y=>y.t.toLowerCase()===b.t.toLowerCase()&&y.f===b.f);
+const ok=x&&Object.keys(p).every(q=>q==="pg"?(x.pg||0)===p.pg:(x[q]||"x")===p[q]);
+if(ok){Object.keys(p).forEach(q=>{delete ED[k][q]});if(!Object.keys(ED[k]).length)delete ED[k];saveED();tst("Salvo na planilha ✓")}
+else tst("Não confirmei na planilha. Ficou salvo neste aparelho.")}).catch(()=>tst("Não consegui falar com a planilha. Ficou salvo neste aparelho."))}
+/* ---- seletor de capa ---- */
+let cand=[],lastClip="";
+async function openPk(b){pb=b;$("pk").hidden=false;$("pkt").textContent=b.T;$("pku").value="";$("pkm2").textContent="";$("pk1").hidden=true;$("pkgrid").innerHTML="";
+const ti=b.T.replace(/\(.*?\)|:.*$/g,"").trim(),au=b.a?b.a.split(/[,;&]| e /)[0].trim():"",E=encodeURIComponent;
+$("pkg").href="https://www.google.com/search?tbm=isch&q="+E(b.T+" "+(b.a||"")+" capa livro");
+clip().then(c=>{lastClip=c?c.sig:""});
+$("pkm").textContent="Buscando capas…";
+const base="https://www.googleapis.com/books/v1/volumes?maxResults=12&fields=items(volumeInfo(language,imageLinks))&q=intitle:"+E(ti)+(au?"+inauthor:"+E(au):"");
+const rs=await Promise.all([jf(base+"&langRestrict=pt"),jf(base),jf("https://openlibrary.org/search.json?title="+E(ti)+(au?"&author="+E(au):"")+"&limit=8&fields=cover_i")]);
+if(pb!==b||$("pk").hidden)return;
+const seen=new Set();cand=[];const add=(u,t)=>{if(!u||seen.has(u))return;seen.add(u);cand.push({u,t})};
+[rs[0],rs[1]].forEach(j=>((j&&j.items)||[]).forEach(x=>{const v=x.volumeInfo,l=v&&v.imageLinks;if(l)add((l.thumbnail||l.smallThumbnail).replace("http://","https://").replace("&edge=curl",""),(v.language||"").toUpperCase())}));
+((rs[2]&&rs[2].docs)||[]).forEach(d=>{if(d.cover_i)add("https://covers.openlibrary.org/b/id/"+d.cover_i+"-M.jpg","OL")});
+$("pkgrid").innerHTML=cand.map((c,i)=>'<button type="button" data-i="'+i+'"><img referrerpolicy="no-referrer" src="'+esc(c.u)+'" alt="">'+esc(c.t)+"</button>").join("");
+$("pk1").hidden=!cand.length;
+$("pkm").textContent=cand.length?"Toque na capa da sua edição. Se nenhuma servir, procure no Google Imagens, segure o dedo sobre a imagem, escolha Copiar imagem (ou Baixar imagem) e volte aqui: a capa é aplicada sozinha.":"Não encontrei capas aqui ("+le+"). Procure no Google Imagens, copie ou baixe a imagem e volte aqui."}
+function pick(u){ls("ko:"+ck(pb),u);lr("col3:"+ck(pb));colTried.delete(pb.i);asked.delete(pb.i);if(lg("ko:"+ck(pb))!==u){$("pkm2").textContent="Sem espaço no navegador para guardar essa capa. Tente outra imagem.";return}if(cur===pb)paintCover(pb);$("pk").hidden=true;if(!$("v1").hidden)draw()}
+function usar(u){u=(u||"").trim();try{const p=new URL(u).searchParams.get("imgurl");if(p)u=p}catch(x){}
+if(!/^https?:\/\//i.test(u)){$("pkm2").textContent="Isso não parece o endereço de uma imagem. Copie o endereço da imagem no Google e tente de novo.";return}
+$("pkm2").textContent="Verificando a imagem…";const im=new Image();im.referrerPolicy="no-referrer";im.onload=()=>pick(u);im.onerror=()=>{$("pkm2").textContent="Essa imagem não carregou. Tente outra capa."};im.src=u}
+$("pkgrid").onclick=e=>{const b=e.target.closest("button");if(b&&cand[b.dataset.i])pick(cand[b.dataset.i].u)};
+$("pk1").onclick=()=>{if(cand.length)pick(cand[0].u)};
+async function clip(){try{const its=await navigator.clipboard.read();for(const it of its){const ty=it.types.find(t=>t.startsWith("image/"));if(ty){const bl=await it.getType(ty);return{kind:"img",bl,sig:"i"+bl.size+ty}}
+if(it.types.includes("text/plain")){const t=(await(await it.getType("text/plain")).text()).trim();return{kind:"txt",t,sig:"t"+t}}}}catch(x){}
+try{const t=(await navigator.clipboard.readText()).trim();return{kind:"txt",t,sig:"t"+t}}catch(x){}return null}
+async function usarBlob(bl){$("pkm2").textContent="Processando a imagem…";
+try{const bm=await createImageBitmap(bl),sc=Math.min(1,360/bm.width),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);pick(c.toDataURL("image/jpeg",.82))}
+catch(e){$("pkm2").textContent="Não consegui ler essa imagem. Tente outro arquivo (JPG, PNG ou WebP)."}}
+function usarClip(c){if(!c)return false;if(c.kind==="img"){usarBlob(c.bl);return true}if(/^https?:\/\//i.test(c.t)){$("pku").value=c.t;usar(c.t);return true}return false}
+$("pkc").onclick=async()=>{const c=await clip();if(!usarClip(c))$("pkm2").textContent="Não encontrei uma imagem nem um endereço copiado. Copie a imagem no Google e toque em Colar de novo."};
+$("pkb").onclick=()=>usar($("pku").value);
+$("pkf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)usarBlob(f)};
+document.addEventListener("paste",e=>{if($("pk").hidden)return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();usarBlob(it.getAsFile())}});
+const autoClip=async()=>{if($("pk").hidden||$("pku").value)return;const c=await clip();if(!c||c.sig===lastClip)return;lastClip=c.sig;usarClip(c)};
+addEventListener("focus",autoClip);document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoClip()});
+$("pkr").onclick=()=>{lr("ko:"+ck(pb));lr("k3:"+ck(pb));$("pk").hidden=true;if(cur===pb)openDt(pb)};
+$("pkx").onclick=()=>{$("pk").hidden=true};$("pk").onclick=e=>{if(e.target===$("pk"))$("pk").hidden=true};
+/* ---- estatísticas ---- */
+function bars(t,k,src){const m={};src.forEach(b=>{const v=b[k];if(v)m[v]=(m[v]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);const mx=e.length?e[0][1]:1;
+return `<div class="bx"><h2>${t}</h2>${e.map(([n,c])=>`<div class="r"><span>${esc(n)}</span><div class="tr"><i style="width:${c/mx*100}%"></i></div><em>${c}</em></div>`).join("")}</div>`}
+function stats(){const n=k=>D.filter(b=>b.s===k).length,fx=k=>D.filter(b=>b.f===k).length;const pg=D.reduce((s,b)=>s+pgOf(b),0),kn=D.filter(b=>pgOf(b)).length;
+$("v2").innerHTML=`<div class="kp">${[[D.length,"livros"],[n("l"),"lidos"],[n("n"),"não lidos"],[n("c"),"comprei, não li"],[n("a"),"lendo agora"],[pg.toLocaleString("pt-BR"),"páginas conhecidas ("+kn+" livros)"]].map(a=>`<div class="k"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("")}</div><div class="pn">${bars("Por continente","c",D)}${bars("Por gênero literário","g",D)}${bars("Por tipo","m",D)}${bars("Por país (todos)","p",D)}${bars("Ano de leitura","y",D)}${bars("Clube do livro","cl",D.map(b=>({cl:b.cl?"No clube":""})))}</div>`}
+/* ---- abas e cabeçalho ---- */
+const upSub=()=>{const n=k=>D.filter(b=>b.s===k).length;$("tot").textContent=D.length;
+$("sub").textContent=n("l")+" lidos · "+n("n")+" não lidos · "+n("c")+" comprei, não li"+(n("a")?" · "+n("a")+" lendo":"");$("b2").textContent="Comprei, não li ("+n("c")+")";if(!$("v2").hidden)stats()};
+function view(v){tab=v==="comprei"?"c":v==="estatisticas"?"s":"e";$("v1").hidden=tab==="s";$("v2").hidden=tab!=="s";
+$("b1").setAttribute("aria-pressed",tab==="e");$("b2").setAttribute("aria-pressed",tab==="c");$("b3").setAttribute("aria-pressed",tab==="s");
+$("stc").hidden=tab==="c";$("intro").hidden=tab!=="c";if(tab==="s")stats();else draw()}
+$("b1").onclick=()=>{location.hash="estante"};$("b2").onclick=()=>{location.hash="comprei"};$("b3").onclick=()=>{location.hash="estatisticas"};
+addEventListener("hashchange",()=>view(location.hash.slice(1)));
+let hvT,hvb=null,hvEl=null;const hv=$("hv"),hvAsk=new Set();
+function hvFill(b){const u=cover(b);hv.innerHTML=`<div class="hvc">${u?`<img referrerpolicy="no-referrer" src="${esc(u)}" alt="" onerror="this.remove()">`:esc(b.T.charAt(0))}</div><div class="hvt"><b>${esc(b.T)}</b><span>${esc(b.a||"")}</span></div>`}
+function hvPlace(){if(!hvEl)return;const r=hvEl.getBoundingClientRect(),w=hv.offsetWidth,h=hv.offsetHeight;const x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);let y=r.top-h-8;if(y<8)y=r.bottom+8;hv.style.left=x+"px";hv.style.top=y+"px"}
+function hvHide(){clearTimeout(hvT);hv.hidden=true;hvb=null;hvEl=null}
+if(matchMedia("(hover:hover)").matches){
+$("sh").addEventListener("mouseover",e=>{const s=e.target.closest(".sp");if(!s){hvHide();return}if(s===hvEl)return;clearTimeout(hvT);
+hvT=setTimeout(()=>{const b=D[s.dataset.i];if(!b)return;hvb=b;hvEl=s;hvFill(b);hv.hidden=false;hvPlace();
+if(!cover(b)&&!hvAsk.has(b.i)){hvAsk.add(b.i);run(()=>info(b)).then(r=>{if(r&&r.k){ls("k3:"+ck(b),r.k);if(hvb===b){hvFill(b);hvPlace()}}else hvAsk.delete(b.i)})}},200)});
+$("sh").addEventListener("mouseleave",hvHide);addEventListener("scroll",hvHide,{passive:true})}
+const ov=$("ov");let stm=null,cm=null,tm=null,cv="";
+const msg=t=>{$("msg").textContent=t||""};
+const tst=t=>{const e=$("tt");e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>{e.hidden=true},2600)};
+const saveAD=()=>{try{localStorage.setItem("novos",JSON.stringify(D.filter(b=>b.u).map(({T,i,...r})=>r)))}catch(e){}};
+function lists(){const o=a=>a.map(v=>"<option>"+esc(v)+"</option>").join("");
+$("nm").innerHTML=o([...new Set(["Livro",...uniq("m")])]);
+$("nc").innerHTML='<option value=""></option>'+o(uniq("c"));
+$("dg").innerHTML=o(uniq("g"));$("dp").innerHTML=o(uniq("p"))}
+function stopCam(){clearInterval(cm);if(stm){stm.getTracks().forEach(t=>t.stop());stm=null}$("vd").hidden=true}
+function openM(){lists();clearF();ov.hidden=false}
+function closeM(){stopCam();ov.hidden=true;if(editing){editing=null;modeEdit(false)}}
+function clearF(){["nt","na","ng","np","ny","sq"].forEach(i=>{$(i).value=""});$("nc").value="";$("ns").value="x";$("nf").value="Físico";$("nm").value="Livro";cv="";$("res").innerHTML="";msg("")}
+$("add").onclick=openM;$("x").onclick=closeM;ov.onclick=e=>{if(e.target===ov)closeM()};
+const thumb=v=>{const l=v.imageLinks,u=l&&(l.thumbnail||l.smallThumbnail);return u?u.replace("http://","https://").replace("&edge=curl",""):""};
+let lk=0;
+async function look(q,tg){tg=tg||"res";const box=$(tg),my=++lk;q=(q||"").trim();if(!q)return;
+const say=t=>{if(tg==="res")msg(t);else box.innerHTML=t?'<div class="msg">'+esc(t)+"</div>":""};
+say("Buscando…");if(tg==="res")box.innerHTML="";
+const d=q.replace(/[-\s]/g,""),isb=/^\d{10}(\d{3})?$/.test(d),E=encodeURIComponent;let L=[];
+const j=await jf("https://www.googleapis.com/books/v1/volumes?q="+E(isb?"isbn:"+d:q)+"&maxResults=6&fields=items(volumeInfo(title,authors,imageLinks))");
+if(j)L=(j.items||[]).map(x=>x.volumeInfo).filter(v=>v&&v.title).map(v=>({t:v.title,a:(v.authors||[]).join(", "),k:thumb(v)}));
+let o=null;
+if(!L.length){o=await jf("https://openlibrary.org/search.json?"+(isb?"isbn="+d:"q="+E(q))+"&limit=6&fields=title,author_name,cover_i");
+if(o)L=(o.docs||[]).filter(x=>x.title).map(x=>({t:x.title,a:(x.author_name||[]).slice(0,2).join(", "),k:x.cover_i?"https://covers.openlibrary.org/b/id/"+x.cover_i+"-M.jpg":""}))}
+if(my!==lk)return;
+if(!L.length){say(!j&&!o?"Não consegui buscar agora ("+le+"). Preencha à mão ou tente de novo.":"Nada encontrado. Você pode preencher os campos à mão.");return}
+box.innerHTML=(tg==="res"?"":'<div class="msg">Sugestões, toque para preencher:</div>')+L.map((v,i)=>'<button class="rz" type="button" data-i="'+i+'"><img src="'+esc(v.k)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(v.t)+"</b><span>"+esc(v.a)+"</span></div></button>").join("");
+if(tg==="res")msg("Toque no livro certo para preencher:");
+box.onclick=ev=>{const b=ev.target.closest(".rz");if(!b)return;const v=L[b.dataset.i];$("nt").value=v.t;$("na").value=v.a;cv=v.k;$("sug").innerHTML="";$("res").innerHTML="";msg("Confira os campos e complete o que faltar.")}}
+let sgT;$("nt").oninput=()=>{if(editing)return;clearTimeout(sgT);const v=$("nt").value.trim();if(v.length<3){$("sug").innerHTML="";return}sgT=setTimeout(()=>look(v,"sug"),700)};
+$("go").onclick=()=>look($("sq").value);
+$("sq").onkeydown=e=>{if(e.key==="Enter")look($("sq").value)};
+let tp=null;
+const loadT=()=>tp||(tp=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+async function ocr(f){msg("Lendo a capa… na primeira vez pode demorar um pouco.");
+try{await loadT();const bm=await createImageBitmap(f);const sc=Math.min(1,1400/Math.max(bm.width,bm.height));
+const c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+const r=await Tesseract.recognize(c,"por+eng");
+const L=r.data.text.split("\n").map(s=>s.replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim()).filter(s=>s.length>=4);
+if(!L.length){msg("Não consegui ler texto na capa. Tente o código de barras ou digite o título.");return}
+const q=L.sort((a,b)=>b.length-a.length).slice(0,3).join(" ");$("sq").value=q;await look(q)}
+catch(e){msg("Não consegui ler a foto ("+((e&&e.message)||"o leitor de texto não carregou")+"). Tente o código de barras ou digite o título.")}}
+$("ph").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)ocr(f)};
+$("sc").onclick=async()=>{
+if(!("BarcodeDetector" in window)){msg("Este navegador não lê código de barras. Digite o ISBN (número abaixo do código) no campo de busca.");$("sq").focus();return}
+try{stopCam();stm=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const v=$("vd");v.srcObject=stm;v.hidden=false;await v.play();
+const det=new BarcodeDetector({formats:["ean_13"]});msg("Aponte a câmera para o código de barras do verso do livro.");
+cm=setInterval(()=>{det.detect(v).then(r=>{if(r.length){const code=r[0].rawValue;stopCam();$("sq").value=code;look(code)}}).catch(()=>{})},350)}
+catch(e){msg("Não consegui abrir a câmera. Verifique a permissão ou digite o ISBN.")}};
+$("sv").onclick=()=>{if(editing){saveEdit();return}const t=$("nt").value.trim();if(!t){msg("Informe o título.");$("nt").focus();return}
+const y=parseInt($("ny").value);
+const b={t,a:$("na").value.trim()||undefined,p:$("np").value.trim()||undefined,c:$("nc").value||undefined,g:$("ng").value.trim()||undefined,s:$("ns").value,f:$("nf").value,m:$("nm").value,y:y||undefined,k:cv||undefined,u:Date.now()};
+Object.keys(b).forEach(k=>{if(b[k]===undefined)delete b[k]});
+b.T=nice(t);b.i=D.length;
+if(SU){delete b.u;D.push(b);refill();draw();upSub();clearF();closeM();tst("Salvando na planilha…");
+const {T,i,...pl}=b;
+fetch(SU,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(pl)})
+.then(()=>new Promise(r=>setTimeout(r,2500))).then(()=>sync(true))
+.then(ok=>tst(ok&&D.some(x=>x.t.toLowerCase()===t.toLowerCase())?"Livro salvo na planilha ✓":"Não consegui confirmar o salvamento. Confira a planilha."))
+.catch(()=>tst("Não consegui salvar na planilha."));return}
+D.push(b);saveAD();refill();draw();upSub();clearF();closeM();tst("Livro adicionado à estante")};
+$("cfg2").onclick=()=>{const a=prompt("Cole o link CSV publicado da aba LIVROS FÍSICOS (termina em output=csv). Deixe vazio para desconectar:",lg("csvF")||"");if(a===null)return;
+if(a.trim()){ls("csvF",a.trim());lr("csvD");ls("sheetUrl","-")}else{lr("csvF");lr("csvD");lr("sheetUrl")}location.reload()};
+$("cfg").onclick=()=>{const u=prompt("Cole o endereço do aplicativo da planilha (termina em /exec). Deixe vazio para desconectar.",SU);if(u===null)return;try{localStorage.setItem("sheetUrl",u.trim())}catch(e){}location.reload()};
+$("bkp").onclick=()=>{const data=JSON.stringify(D.filter(b=>b.u).map(({T,i,...r})=>r),null,1);
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="livros-adicionados.json";a.click()};
+
+
+upSub();view(location.hash.slice(1));
+if(SU||CSV.length===1){$("sub").textContent="Sincronizando com a planilha…";sync(false).then(ok=>{if(!ok)upSub()})}
+if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+</script>
+</body>
+</html>
