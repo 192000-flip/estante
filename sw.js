@@ -1,4 +1,4 @@
-const C = "estante-v2";
+const C = "estante-v3";
 const BASE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   self.skipWaiting();
